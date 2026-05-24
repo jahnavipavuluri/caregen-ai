@@ -1,0 +1,106 @@
+{
+  "andhra pradesh": [
+    {
+      "name": "Thalassemia Society of Andhra Pradesh",
+      "address": "Vijayawada, Andhra Pradesh",
+      "phone": "+91-866-2574444",
+      "website": "https://www.thalassemiasociety.org"
+    },
+    {
+      "name": "Apollo Hospitals Thalassemia Center",
+      "address": "Jubilee Hills, Hyderabad",
+      "phone": "+91-40-23607777",
+      "website": "https://www.apollohospitals.com"
+    },
+    {
+      "name": "NIMS Thalassemia Clinic",
+      "address": "Punjagutta, Hyderabad",
+      "phone": "+91-40-23489000",
+      "website": "https://www.nimshyd.ac.in"
+    }
+  ],
+  "telangana": [
+    {
+      "name": "Thalassemia & Sickle Cell Society",
+      "address": "Hyderabad, Telangana",
+      "phone": "+91-40-27662010",
+      "website": "https://www.tscsociety.org"
+    },
+    {
+      "name": "Gandhi Hospital Thalassemia Unit",
+      "address": "Secunderabad, Telangana",
+      "phone": "+91-40-27505566",
+      "website": "https://www.gandhihospital.org"
+    }
+  ],
+  "delhi": [
+    {
+      "name": "Thalassemia International Federation India",
+      "address": "New Delhi",
+      "phone": "+91-11-26588700",
+      "website": "https://www.thalassemia.org"
+    },
+    {
+      "name": "All India Institute of Medical Sciences (AIIMS)",
+      "address": "Ansari Nagar, New Delhi",
+      "phone": "+91-11-26588500",
+      "website": "https://www.aiims.edu"
+    }
+  ],
+  "maharashtra": [
+    {
+      "name": "Thalassemia Society Mumbai",
+      "address": "Mumbai, Maharashtra",
+      "phone": "+91-22-23087000",
+      "website": "https://www.thalassemiamumbai.org"
+    },
+    {
+      "name": "KEM Hospital Thalassemia Center",
+      "address": "Parel, Mumbai",
+      "phone": "+91-22-24136051",
+      "website": "https://www.kemhospital.org"
+    }
+  ],
+  "karnataka": [
+    {
+      "name": "Bangalore Thalassemia Society",
+      "address": "Bangalore, Karnataka",
+      "phone": "+91-80-22211111",
+      "website": "https://www.bangalorethalassemia.org"
+    },
+    {
+      "name": "Kidwai Memorial Institute",
+      "address": "Bangalore, Karnataka",
+      "phone": "+91-80-26094000",
+      "website": "https://www.kidwai.kar.nic.in"
+    }
+  ],
+  "tamil nadu": [
+    {
+      "name": "Thalassemia Society Tamil Nadu",
+      "address": "Chennai, Tamil Nadu",
+      "phone": "+91-44-28193000",
+      "website": "https://www.thalassemiatn.org"
+    },
+    {
+      "name": "CMC Vellore Hematology Unit",
+      "address": "Vellore, Tamil Nadu",
+      "phone": "+91-416-2281000",
+      "website": "https://www.cmch-vellore.edu"
+    }
+  ],
+  "default": [
+    {
+      "name": "Thalassemia International Federation India",
+      "address": "National Level Support",
+      "phone": "+91-11-26588700",
+      "website": "https://www.thalassemia.org"
+    },
+    {
+      "name": "National Health Mission - Thalassemia Control",
+      "address": "Pan India",
+      "phone": "1800-180-1104",
+      "website": "https://nhm.gov.in"
+    }
+  ]
+}

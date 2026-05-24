@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your Result — CareGen AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Nunito',sans-serif;background:#fdf4ff;color:#1e1b2e}
+    nav{background:linear-gradient(135deg,#7c3aed,#db2777);padding:0 40px;height:65px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 4px 20px rgba(124,58,237,.3)}
+    .nav-logo{font-family:'Playfair Display',serif;font-size:1.4rem;color:#fff}
+    .nav-logo span{color:#fde68a}
+    .nav-links{display:flex;gap:4px}
+    .nav-links a{padding:7px 16px;border-radius:20px;font-size:.875rem;font-weight:600;color:rgba(255,255,255,.85);text-decoration:none}
+    .nav-links a:hover{background:rgba(255,255,255,.2)}
+
+    .container{max-width:780px;margin:0 auto;padding:48px 24px}
+    .page-title{font-family:'Playfair Display',serif;font-size:2rem;margin-bottom:6px;color:#7c3aed}
+    .page-sub{color:#6b7280;font-size:.9rem;margin-bottom:32px}
+
+    .card{background:#fff;border-radius:20px;padding:28px 32px;margin-bottom:20px;box-shadow:0 4px 20px rgba(0,0,0,.06)}
+    .card h2{font-size:1rem;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+
+    /* Risk Badge */
+    .risk-section{text-align:center;padding:32px;border-radius:20px;margin-bottom:8px}
+    .risk-low{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:2px solid #86efac}
+    .risk-medium{background:linear-gradient(135deg,#fff7ed,#ffedd5);border:2px solid #fdba74}
+    .risk-high{background:linear-gradient(135deg,#fff1f2,#ffe4e6);border:2px solid #fca5a5}
+    .risk-emoji{font-size:3.5rem;margin-bottom:12px}
+    .risk-label{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;margin-bottom:8px}
+    .risk-low .risk-label{color:#16a34a}
+    .risk-medium .risk-label{color:#ea580c}
+    .risk-high .risk-label{color:#dc2626}
+    .risk-confidence{font-size:.875rem;color:#6b7280;font-weight:600}
+    .risk-name{font-size:1rem;color:#374151;margin-top:4px;font-weight:700}
+
+    /* Values */
+    .values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+    .value-item{background:linear-gradient(135deg,#fdf4ff,#fce7f3);border:1px solid #e9d5ff;border-radius:14px;padding:16px;text-align:center}
+    .value-item .val{font-size:1.4rem;font-weight:800;color:#7c3aed}
+    .value-item .lbl{font-size:.75rem;color:#6b7280;margin-top:4px;font-weight:600}
+
+    /* Action Buttons */
+    .action-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:30px;font-size:.875rem;font-weight:700;text-decoration:none;transition:all .2s;border:none;cursor:pointer;font-family:'Nunito',sans-serif}
+    .btn-primary{background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;box-shadow:0 4px 16px rgba(124,58,237,.3)}
+    .btn-primary:hover{transform:translateY(-2px)}
+    .btn-ghost{background:#fff;color:#374151;border:2px solid #e9d5ff}
+    .btn-ghost:hover{background:#fdf4ff}
+
+    /* Emergency */
+    .emergency-card{background:linear-gradient(135deg,#fff1f2,#ffe4e6);border:2px solid #fca5a5;border-radius:20px;padding:24px 28px;margin-bottom:20px}
+    .emergency-card h2{color:#dc2626;font-size:1rem;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+    .emergency-card p{font-size:.875rem;color:#7f1d1d;line-height:1.6;margin-bottom:14px}
+    .btn-danger{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;box-shadow:0 4px 16px rgba(220,38,38,.3)}
+    .btn-danger:hover{transform:translateY(-2px)}
+
+    /* NGO Cards */
+    .ngo-grid{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+    .ngo-card{background:linear-gradient(135deg,#fdf4ff,#fce7f3);border:1px solid #e9d5ff;border-radius:14px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .ngo-info h4{font-size:.9rem;font-weight:700;margin-bottom:4px;color:#7c3aed}
+    .ngo-info p{font-size:.78rem;color:#6b7280}
+    .ngo-actions{display:flex;gap:8px;flex-shrink:0}
+    .btn-sm{padding:7px 14px;border-radius:20px;font-size:.78rem;font-weight:700;text-decoration:none;transition:all .2s;border:none;cursor:pointer}
+    .btn-call{background:linear-gradient(135deg,#f0fdf4,#dcfce7);color:#16a34a;border:1px solid #86efac}
+    .btn-web{background:linear-gradient(135deg,#eff6ff,#dbeafe);color:#2563eb;border:1px solid #93c5fd}
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-logo">Care<span>Gen</span> AI</div>
+    <div class="nav-links">
+      <a href="/">{{ t.home }}</a>
+      <a href="/awareness">{{ t.awareness }}</a>
+      <a href="/assessment">{{ t.assessment }}</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="page-title">{{ t.result_title }}</div>
+    <div class="page-sub">Based on your inputs, here is your personalized Thalassemia risk assessment.</div>
+
+    <!-- Risk Result -->
+    <div class="card">
+      <div class="risk-section risk-{{ result.risk_level | lower }}">
+        <div class="risk-emoji">
+          {% if result.risk_level == 'Low' %}✅{% elif result.risk_level == 'Medium' %}⚠️{% else %}🚨{% endif %}
+        </div>
+        <div class="risk-label">{{ result.risk_level }} Risk</div>
+        <div class="risk-name">{{ name }}</div>
+        <div class="risk-confidence">Model Confidence: {{ result.confidence }}% · {{ location }}</div>
+      </div>
+
+      <div class="values-grid">
+        <div class="value-item"><div class="val">{{ hb }}</div><div class="lbl">HB (g/dL)</div></div>
+        <div class="value-item"><div class="val">{{ mcv }}</div><div class="lbl">MCV (fL)</div></div>
+        <div class="value-item"><div class="val">{{ mch }}</div><div class="lbl">MCH (pg)</div></div>
+      </div>
+
+      <div class="action-row">
+        <a href="/download_report" class="btn btn-primary">📄 {{ t.download }}</a>
+        <a href="/assessment" class="btn btn-ghost">🔄 Retake Assessment</a>
+      </div>
+    </div>
+
+    <!-- Emergency -->
+    {% if result.risk_level in ['Medium', 'High'] %}
+    <div class="emergency-card">
+      <h2>🚨 {{ t.emergency }}</h2>
+      <p>Your risk level requires immediate medical attention. Please consult a hematologist and contact a Thalassemia foundation near you for free guidance and support.</p>
+      <div class="action-row">
+        <a href="tel:18001801104" class="btn btn-danger">📞 Call Helpline: 1800-180-1104</a>
+        <a href="https://nhm.gov.in" target="_blank" class="btn btn-ghost">🌐 NHM Thalassemia</a>
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Nearby NGOs -->
+    <div class="card">
+      <h2>📍 {{ t.nearby_ngos }} — {{ location }}</h2>
+      <div class="ngo-grid">
+        {% for ngo in ngos %}
+        <div class="ngo-card">
+          <div class="ngo-info">
+            <h4>{{ ngo.name }}</h4>
+            <p>📍 {{ ngo.address }} · 📞 {{ ngo.phone }}</p>
+          </div>
+          <div class="ngo-actions">
+            <a href="tel:{{ ngo.phone }}" class="btn-sm btn-call">📞 Call</a>
+            <a href="{{ ngo.website }}" target="_blank" class="btn-sm btn-web">🌐 Visit</a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</body>
+</html>

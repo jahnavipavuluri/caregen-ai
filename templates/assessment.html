@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Risk Assessment — CareGen AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Nunito',sans-serif;background:#fdf4ff;color:#1e1b2e}
+    nav{background:linear-gradient(135deg,#7c3aed,#db2777);padding:0 40px;height:65px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 4px 20px rgba(124,58,237,.3)}
+    .nav-logo{font-family:'Playfair Display',serif;font-size:1.4rem;color:#fff}
+    .nav-logo span{color:#fde68a}
+    .nav-right{display:flex;align-items:center;gap:12px}
+    .nav-links a{padding:7px 16px;border-radius:20px;font-size:.875rem;font-weight:600;color:rgba(255,255,255,.85);text-decoration:none;transition:all .2s}
+    .nav-links a:hover{background:rgba(255,255,255,.2);color:#fff}
+    .nav-links{display:flex;gap:4px}
+    .lang-select{padding:6px 12px;border:2px solid rgba(255,255,255,.4);border-radius:20px;font-size:.8rem;background:rgba(255,255,255,.15);color:#fff;cursor:pointer}
+    .lang-select option{color:#1e1b2e}
+
+    .page-hero{background:linear-gradient(135deg,#fdf4ff,#fce7f3);padding:40px;text-align:center;border-bottom:1px solid #e9d5ff}
+    .page-hero h1{font-family:'Playfair Display',serif;font-size:2rem;color:#7c3aed;margin-bottom:6px}
+    .page-hero p{color:#6b7280;font-size:.9rem}
+
+    .container{max-width:680px;margin:0 auto;padding:40px 24px}
+    .card{background:#fff;border-radius:20px;padding:28px 32px;margin-bottom:20px;box-shadow:0 4px 20px rgba(0,0,0,.06)}
+    .card-title{display:flex;align-items:center;gap:10px;font-size:1rem;font-weight:700;margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid #fdf4ff}
+
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .form-group{display:flex;flex-direction:column;gap:6px}
+    .form-group.full{grid-column:1/-1}
+    label{font-size:.82rem;font-weight:700;color:#374151}
+    input,select{padding:11px 14px;border:2px solid #e9d5ff;border-radius:12px;font-size:.9rem;background:#fdf4ff;color:#1e1b2e;transition:border-color .15s;font-family:'Nunito',sans-serif}
+    input:focus,select:focus{outline:none;border-color:#a855f7;background:#fff}
+    .hint{font-size:.73rem;color:#9ca3af;margin-top:2px}
+
+    .radio-group{display:flex;gap:12px;margin-top:4px}
+    .radio-btn{display:flex;align-items:center;gap:6px;padding:8px 16px;border:2px solid #e9d5ff;border-radius:10px;cursor:pointer;transition:all .2s;font-size:.85rem;font-weight:600}
+    .radio-btn input{display:none}
+    .radio-btn:has(input:checked){background:linear-gradient(135deg,#7c3aed,#db2777);border-color:transparent;color:#fff}
+
+    .consent-box{background:linear-gradient(135deg,#fdf4ff,#fce7f3);border:2px solid #e9d5ff;border-radius:14px;padding:16px 20px;display:flex;align-items:flex-start;gap:12px}
+    .consent-box input[type=checkbox]{width:18px;height:18px;margin-top:2px;accent-color:#7c3aed;cursor:pointer;flex-shrink:0}
+    .consent-box label{font-size:.85rem;color:#7c3aed;font-weight:600;line-height:1.5}
+
+    .btn-submit{width:100%;padding:15px;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;border:none;border-radius:14px;font-size:1rem;font-weight:700;cursor:pointer;margin-top:8px;transition:all .2s;font-family:'Nunito',sans-serif;box-shadow:0 4px 16px rgba(124,58,237,.3)}
+    .btn-submit:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(124,58,237,.4)}
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-logo">Care<span>Gen</span> AI</div>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="/">{{ t.home }}</a>
+        <a href="/awareness">{{ t.awareness }}</a>
+        <a href="/assessment">{{ t.assessment }}</a>
+      </div>
+      <select class="lang-select" onchange="setLanguage(this.value)">
+        <option value="en" {% if lang=='en' %}selected{% endif %}>🌐 English</option>
+        <option value="te" {% if lang=='te' %}selected{% endif %}>తెలుగు</option>
+        <option value="hi" {% if lang=='hi' %}selected{% endif %}>हिंदी</option>
+      </select>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <h1>🔬 {{ t.form_title }}</h1>
+    <p>Fill in your details below. All information is confidential and used only for risk assessment.</p>
+  </div>
+
+  <div class="container">
+    <form method="POST" action="/assessment">
+
+      <div class="card">
+        <div class="card-title">👤 Personal Information</div>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>{{ t.name }}</label>
+            <input type="text" name="name" required placeholder="Enter your full name"/>
+          </div>
+          <div class="form-group">
+            <label>{{ t.age }}</label>
+            <input type="number" name="age" min="1" max="100" required placeholder="e.g. 25"/>
+          </div>
+          <div class="form-group">
+            <label>{{ t.location }}</label>
+            <input type="text" name="location" required placeholder="e.g. Hyderabad"/>
+          </div>
+          <div class="form-group">
+            <label>{{ t.pregnancy }}</label>
+            <div class="radio-group">
+              <label class="radio-btn"><input type="radio" name="pregnancy" value="1"/>✅ {{ t.yes }}</label>
+              <label class="radio-btn"><input type="radio" name="pregnancy" value="0" checked/>❌ {{ t.no }}</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>{{ t.family_history }}</label>
+            <div class="radio-group">
+              <label class="radio-btn"><input type="radio" name="family_history" value="1"/>✅ {{ t.yes }}</label>
+              <label class="radio-btn"><input type="radio" name="family_history" value="0" checked/>❌ {{ t.no }}</label>
+            </div>
+          </div>
+          <div class="form-group full">
+            <label>{{ t.carrier_status }}</label>
+            <div class="radio-group">
+              <label class="radio-btn"><input type="radio" name="carrier_status" value="1"/>✅ {{ t.yes }}</label>
+              <label class="radio-btn"><input type="radio" name="carrier_status" value="0" checked/>❌ {{ t.no }}</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🩸 Blood Test Values</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>{{ t.hb }}</label>
+            <input type="number" name="hb" step="0.1" min="1" max="20" required placeholder="e.g. 11.5"/>
+            <span class="hint">Normal: 12.0 – 17.5 g/dL</span>
+          </div>
+          <div class="form-group">
+            <label>{{ t.mcv }}</label>
+            <input type="number" name="mcv" step="0.1" min="40" max="120" required placeholder="e.g. 78"/>
+            <span class="hint">Normal: 80 – 100 fL</span>
+          </div>
+          <div class="form-group full">
+            <label>{{ t.mch }}</label>
+            <input type="number" name="mch" step="0.1" min="10" max="40" required placeholder="e.g. 25"/>
+            <span class="hint">Normal: 27 – 33 pg</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">✅ Consent</div>
+        <div class="consent-box">
+          <input type="checkbox" id="consent" required/>
+          <label for="consent">{{ t.consent }} — I understand this is an AI-based screening tool and not a medical diagnosis.</label>
+        </div>
+        <button type="submit" class="btn-submit">🔬 {{ t.submit }}</button>
+      </div>
+
+    </form>
+  </div>
+  <script>function setLanguage(lang){fetch('/set_language/'+lang).then(()=>location.reload())}</script>
+</body>
+</html>

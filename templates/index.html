@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CareGen AI — Thalassemia Detection</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    :root{
+      --pink:#ff6b9d;--purple:#a855f7;--blue:#3b82f6;--teal:#14b8a6;
+      --orange:#f97316;--green:#22c55e;--red:#ef4444;
+      --bg:#fdf4ff;--surface:#fff;--text:#1e1b2e;--muted:#6b7280;
+    }
+    body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text)}
+
+    /* NAV */
+    nav{background:linear-gradient(135deg,#7c3aed,#db2777);padding:0 40px;height:65px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 4px 20px rgba(124,58,237,.3)}
+    .nav-logo{font-family:'Playfair Display',serif;font-size:1.4rem;color:#fff;letter-spacing:-.3px}
+    .nav-logo span{color:#fde68a}
+    .nav-links{display:flex;gap:4px}
+    .nav-links a{padding:7px 16px;border-radius:20px;font-size:.875rem;font-weight:600;color:rgba(255,255,255,.85);text-decoration:none;transition:all .2s}
+    .nav-links a:hover{background:rgba(255,255,255,.2);color:#fff}
+    .lang-select{padding:6px 12px;border:2px solid rgba(255,255,255,.4);border-radius:20px;font-size:.8rem;background:rgba(255,255,255,.15);color:#fff;cursor:pointer;font-family:'Nunito',sans-serif}
+    .lang-select option{color:#1e1b2e;background:#fff}
+    .nav-right{display:flex;align-items:center;gap:12px}
+
+    /* HERO */
+    .hero{background:linear-gradient(135deg,#7c3aed 0%,#db2777 50%,#f97316 100%);padding:80px 40px 100px;text-align:center;position:relative;overflow:hidden}
+    .hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='10'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+    .hero-inner{position:relative;max-width:720px;margin:0 auto}
+    .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.2);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:.8rem;font-weight:700;padding:6px 16px;border-radius:20px;margin-bottom:24px;text-transform:uppercase;letter-spacing:.5px}
+    .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,3.2rem);color:#fff;line-height:1.2;margin-bottom:16px}
+    .hero h1 span{color:#fde68a}
+    .hero p{font-size:1.05rem;color:rgba(255,255,255,.85);line-height:1.7;max-width:520px;margin:0 auto 36px}
+    .cta-group{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:30px;font-size:.95rem;font-weight:700;text-decoration:none;transition:all .2s;border:none;cursor:pointer;font-family:'Nunito',sans-serif}
+    .btn-white{background:#fff;color:#7c3aed;box-shadow:0 4px 20px rgba(0,0,0,.15)}
+    .btn-white:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,.2)}
+    .btn-outline{background:rgba(255,255,255,.15);color:#fff;border:2px solid rgba(255,255,255,.5);backdrop-filter:blur(10px)}
+    .btn-outline:hover{background:rgba(255,255,255,.25);transform:translateY(-2px)}
+
+    /* HERO IMAGES */
+    .hero-images{display:flex;justify-content:center;gap:16px;margin-top:48px;flex-wrap:wrap}
+    .hero-img-card{background:rgba(255,255,255,.15);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:16px;text-align:center;width:140px}
+    .hero-img-card .emoji{font-size:2.5rem;margin-bottom:8px}
+    .hero-img-card p{font-size:.75rem;color:rgba(255,255,255,.9);font-weight:600}
+
+    /* STATS */
+    .stats-section{padding:70px 40px;background:var(--surface)}
+    .stats-section h2{font-family:'Playfair Display',serif;font-size:1.9rem;text-align:center;margin-bottom:12px;color:var(--text)}
+    .stats-sub{text-align:center;color:var(--muted);font-size:.9rem;margin-bottom:48px}
+    .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:900px;margin:0 auto}
+    .stat-card{border-radius:20px;padding:32px 24px;text-align:center;position:relative;overflow:hidden}
+    .stat-card-1{background:linear-gradient(135deg,#fdf4ff,#fae8ff);border:1px solid #e9d5ff}
+    .stat-card-2{background:linear-gradient(135deg,#fff1f2,#ffe4e6);border:1px solid #fecdd3}
+    .stat-card-3{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:1px solid #bbf7d0}
+    .stat-icon{font-size:2.5rem;margin-bottom:12px}
+    .stat-number{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;margin-bottom:8px}
+    .stat-card-1 .stat-number{color:#7c3aed}
+    .stat-card-2 .stat-number{color:#db2777}
+    .stat-card-3 .stat-number{color:#16a34a}
+    .stat-label{font-size:.82rem;color:var(--muted);line-height:1.5;font-weight:600}
+
+    /* AWARENESS STRIP */
+    .awareness-strip{background:linear-gradient(135deg,#fef3c7,#fde68a);padding:50px 40px;text-align:center}
+    .awareness-strip h2{font-family:'Playfair Display',serif;font-size:1.6rem;color:#92400e;margin-bottom:12px}
+    .awareness-strip p{color:#78350f;font-size:.9rem;max-width:560px;margin:0 auto 24px;line-height:1.7}
+    .btn-amber{background:#f59e0b;color:#fff;box-shadow:0 4px 16px rgba(245,158,11,.3)}
+    .btn-amber:hover{background:#d97706;transform:translateY(-2px)}
+
+    /* FEATURES */
+    .features{padding:70px 40px;background:var(--bg)}
+    .features h2{font-family:'Playfair Display',serif;font-size:1.9rem;text-align:center;margin-bottom:48px}
+    .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:900px;margin:0 auto}
+    .feature-card{background:var(--surface);border-radius:20px;padding:28px 24px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.06);transition:transform .2s}
+    .feature-card:hover{transform:translateY(-4px)}
+    .feature-card .icon{font-size:2.2rem;margin-bottom:14px}
+    .feature-card h3{font-size:.95rem;font-weight:700;margin-bottom:8px}
+    .feature-card p{font-size:.82rem;color:var(--muted);line-height:1.5}
+    .card-purple{border-top:4px solid #a855f7}
+    .card-pink{border-top:4px solid #ec4899}
+    .card-teal{border-top:4px solid #14b8a6}
+
+    footer{background:#1e1b2e;color:rgba(255,255,255,.6);text-align:center;padding:28px;font-size:.8rem}
+    footer span{color:#a855f7}
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-logo">Care<span>Gen</span> AI</div>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="/">{{ t.home }}</a>
+        <a href="/awareness">{{ t.awareness }}</a>
+        <a href="/assessment">{{ t.assessment }}</a>
+      </div>
+      <select class="lang-select" onchange="setLanguage(this.value)">
+        <option value="en" {% if lang=='en' %}selected{% endif %}>🌐 English</option>
+        <option value="te" {% if lang=='te' %}selected{% endif %}>తెలుగు</option>
+        <option value="hi" {% if lang=='hi' %}selected{% endif %}>हिंदी</option>
+      </select>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">🧬 AI-Powered · Multilingual · Free</div>
+      <h1>Detect <span>Thalassemia</span> Risk Early. Save Lives.</h1>
+      <p>{{ t.tagline }} — Get your personalized risk assessment using our AI model, connect with nearby support centers, and download your report.</p>
+      <div class="cta-group">
+        <a href="/assessment" class="btn btn-white">🔬 {{ t.assessment }}</a>
+        <a href="/awareness" class="btn btn-outline">💡 {{ t.awareness }}</a>
+      </div>
+      <div class="hero-images">
+        <div class="hero-img-card"><div class="emoji">🩸</div><p>Blood Analysis</p></div>
+        <div class="hero-img-card"><div class="emoji">🧬</div><p>Genetic Screening</p></div>
+        <div class="hero-img-card"><div class="emoji">👶</div><p>Prenatal Care</p></div>
+        <div class="hero-img-card"><div class="emoji">🏥</div><p>Hospital Connect</p></div>
+        <div class="hero-img-card"><div class="emoji">📄</div><p>PDF Report</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-section">
+    <h2>{{ t.stats_title }}</h2>
+    <p class="stats-sub">The numbers that show why early detection matters</p>
+    <div class="stats-grid">
+      <div class="stat-card stat-card-1">
+        <div class="stat-icon">🌍</div>
+        <div class="stat-number" id="count1">0</div>
+        <div class="stat-label">Babies born with Thalassemia worldwide every year</div>
+      </div>
+      <div class="stat-card stat-card-2">
+        <div class="stat-icon">🇮🇳</div>
+        <div class="stat-number" id="count2">0</div>
+        <div class="stat-label">Thalassemia Major children born in India annually</div>
+      </div>
+      <div class="stat-card stat-card-3">
+        <div class="stat-icon">👥</div>
+        <div class="stat-number" id="count3">0</div>
+        <div class="stat-label">Carriers estimated in India — most unaware</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AWARENESS STRIP -->
+  <div class="awareness-strip">
+    <h2>🌟 Early Detection Saves Lives</h2>
+    <p>90% of Thalassemia Major cases can be prevented with a simple blood test before or during pregnancy. Learn what you can do today.</p>
+    <a href="/awareness" class="btn btn-amber">Read Awareness Guide →</a>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="features">
+    <h2>How CareGen AI Helps You</h2>
+    <div class="features-grid">
+      <div class="feature-card card-purple">
+        <div class="icon">🤖</div>
+        <h3>ML Risk Prediction</h3>
+        <p>Random Forest model trained on clinical data predicts your Thalassemia risk with 82% accuracy.</p>
+      </div>
+      <div class="feature-card card-pink">
+        <div class="icon">📍</div>
+        <h3>Nearby NGO Connect</h3>
+        <p>Instantly connects you to nearest Thalassemia foundations and hospitals based on your city.</p>
+      </div>
+      <div class="feature-card card-teal">
+        <div class="icon">📄</div>
+        <h3>Downloadable Report</h3>
+        <p>Get a personalized PDF report with your results and recommendations to share with your doctor.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>Built with ❤️ by <span>Pavuluri Jahnavi</span> · B.Tech CSE · KITS Vinjanampadu · CareGen AI 2025</footer>
+
+  <script>
+    function setLanguage(lang){fetch('/set_language/'+lang).then(()=>location.reload())}
+    function animateCount(id,target,suffix){
+      let start=0;const duration=2000;const step=target/(duration/16);
+      const el=document.getElementById(id);
+      const timer=setInterval(()=>{
+        start+=step;if(start>=target){start=target;clearInterval(timer);}
+        el.textContent=Math.floor(start).toLocaleString()+suffix;
+      },16);
+    }
+    window.addEventListener('load',()=>{
+      animateCount('count1',330000,'+');
+      animateCount('count2',10000,'+');
+      animateCount('count3',40000000,'+');
+    });
+  </script>
+</body>
+</html>

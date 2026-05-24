@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Awareness — CareGen AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Nunito',sans-serif;background:#fdf4ff;color:#1e1b2e}
+    nav{background:linear-gradient(135deg,#7c3aed,#db2777);padding:0 40px;height:65px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 4px 20px rgba(124,58,237,.3)}
+    .nav-logo{font-family:'Playfair Display',serif;font-size:1.4rem;color:#fff}
+    .nav-logo span{color:#fde68a}
+    .nav-right{display:flex;align-items:center;gap:12px}
+    .nav-links{display:flex;gap:4px}
+    .nav-links a{padding:7px 16px;border-radius:20px;font-size:.875rem;font-weight:600;color:rgba(255,255,255,.85);text-decoration:none;transition:all .2s}
+    .nav-links a:hover{background:rgba(255,255,255,.2);color:#fff}
+    .lang-select{padding:6px 12px;border:2px solid rgba(255,255,255,.4);border-radius:20px;font-size:.8rem;background:rgba(255,255,255,.15);color:#fff;cursor:pointer}
+    .lang-select option{color:#1e1b2e}
+
+    .page-hero{background:linear-gradient(135deg,#fdf4ff,#fce7f3);padding:50px 40px;text-align:center;border-bottom:1px solid #e9d5ff}
+    .page-hero h1{font-family:'Playfair Display',serif;font-size:2.2rem;color:#7c3aed;margin-bottom:8px}
+    .page-hero p{color:#6b7280;font-size:.95rem;max-width:500px;margin:0 auto}
+
+    .container{max-width:820px;margin:0 auto;padding:48px 24px}
+
+    .card{background:#fff;border-radius:20px;padding:28px 32px;margin-bottom:24px;box-shadow:0 4px 20px rgba(0,0,0,.06)}
+    .card-header{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+    .card-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+    .icon-purple{background:#fdf4ff}
+    .icon-red{background:#fff1f2}
+    .icon-green{background:#f0fdf4}
+    .icon-blue{background:#eff6ff}
+    .card h2{font-size:1.1rem;font-weight:700;color:#1e1b2e}
+    .card p{font-size:.9rem;color:#6b7280;line-height:1.75}
+
+    .types-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+    .type-card{border-radius:14px;padding:20px;border:2px solid transparent}
+    .type-minor{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border-color:#bbf7d0}
+    .type-major{background:linear-gradient(135deg,#fff1f2,#ffe4e6);border-color:#fecdd3}
+    .type-card h4{font-size:.95rem;font-weight:700;margin-bottom:8px}
+    .type-minor h4{color:#16a34a}
+    .type-major h4{color:#dc2626}
+    .type-card p{font-size:.82rem;color:#6b7280;line-height:1.5}
+
+    .symptoms-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+    .symptom-item{background:#fdf4ff;border:1px solid #e9d5ff;border-radius:10px;padding:10px 14px;font-size:.875rem;font-weight:600;display:flex;align-items:center;gap:8px;color:#7c3aed}
+
+    .steps-list{list-style:none;display:flex;flex-direction:column;gap:14px;margin-top:14px}
+    .steps-list li{display:flex;align-items:flex-start;gap:14px;font-size:.875rem;line-height:1.6;color:#374151}
+    .step-num{min-width:32px;height:32px;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;flex-shrink:0}
+
+    .visual-strip{background:linear-gradient(135deg,#7c3aed,#db2777);border-radius:20px;padding:28px;margin-bottom:24px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+    .visual-item{background:rgba(255,255,255,.15);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:16px 20px;text-align:center;min-width:120px}
+    .visual-item .vi-icon{font-size:2rem;margin-bottom:8px}
+    .visual-item p{font-size:.78rem;color:#fff;font-weight:600}
+
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:30px;font-size:.9rem;font-weight:700;text-decoration:none;transition:all .2s;border:none;cursor:pointer}
+    .btn-primary{background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;box-shadow:0 4px 16px rgba(124,58,237,.3)}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(124,58,237,.4)}
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-logo">Care<span>Gen</span> AI</div>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="/">{{ t.home }}</a>
+        <a href="/awareness">{{ t.awareness }}</a>
+        <a href="/assessment">{{ t.assessment }}</a>
+      </div>
+      <select class="lang-select" onchange="setLanguage(this.value)">
+        <option value="en" {% if lang=='en' %}selected{% endif %}>🌐 English</option>
+        <option value="te" {% if lang=='te' %}selected{% endif %}>తెలుగు</option>
+        <option value="hi" {% if lang=='hi' %}selected{% endif %}>हिंदी</option>
+      </select>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <h1>💡 {{ t.awareness_title }}</h1>
+    <p>{{ t.awareness_desc }}</p>
+  </div>
+
+  <div class="container">
+
+    <!-- Visual strip -->
+    <div class="visual-strip">
+      <div class="visual-item"><div class="vi-icon">🩸</div><p>Blood Disorder</p></div>
+      <div class="visual-item"><div class="vi-icon">🧬</div><p>Inherited Gene</p></div>
+      <div class="visual-item"><div class="vi-icon">👶</div><p>Affects Children</p></div>
+      <div class="visual-item"><div class="vi-icon">💉</div><p>Blood Transfusion</p></div>
+      <div class="visual-item"><div class="vi-icon">🔬</div><p>Detectable Early</p></div>
+      <div class="visual-item"><div class="vi-icon">✅</div><p>Preventable</p></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-purple">🧬</div>
+        <h2>What is Thalassemia?</h2>
+      </div>
+      <p>{{ t.awareness_desc }} When both parents carry the Thalassemia gene, their child has a 25% chance of being born with Thalassemia Major — a severe form requiring lifelong blood transfusions.</p>
+      <div class="types-grid">
+        <div class="type-card type-minor">
+          <h4>✅ Thalassemia Minor</h4>
+          <p>Carrier state. Person has one abnormal gene. Usually no symptoms but can pass the gene to children.</p>
+        </div>
+        <div class="type-card type-major">
+          <h4>⚠️ Thalassemia Major</h4>
+          <p>Both genes affected. Severe anemia from early childhood. Requires blood transfusions every 2-4 weeks.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-red">🩺</div>
+        <h2>Common Symptoms to Watch For</h2>
+      </div>
+      <div class="symptoms-grid">
+        <div class="symptom-item">😴 Fatigue & Weakness</div>
+        <div class="symptom-item">😰 Pale or Yellow Skin</div>
+        <div class="symptom-item">💔 Shortness of Breath</div>
+        <div class="symptom-item">🦴 Bone Deformities</div>
+        <div class="symptom-item">🏥 Enlarged Spleen/Liver</div>
+        <div class="symptom-item">📉 Slow Growth in Kids</div>
+        <div class="symptom-item">💉 Frequent Infections</div>
+        <div class="symptom-item">❤️ Heart Complications</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-green">🛡️</div>
+        <h2>{{ t.prevention_title }}</h2>
+      </div>
+      <ul class="steps-list">
+        <li><div class="step-num">1</div><span><strong>Get a CBC blood test</strong> to check if you are a Thalassemia carrier before marriage or pregnancy — it's simple and affordable.</span></li>
+        <li><div class="step-num">2</div><span><strong>If both partners are carriers</strong>, consult a genetic counselor before planning a baby to understand your options.</span></li>
+        <li><div class="step-num">3</div><span><strong>Prenatal testing</strong> (CVS or amniocentesis) can detect Thalassemia in the fetus during early pregnancy.</span></li>
+        <li><div class="step-num">4</div><span><strong>Spread awareness</strong> in your family and community — most carriers don't know they carry the gene.</span></li>
+        <li><div class="step-num">5</div><span><strong>Connect with Thalassemia foundations</strong> for free counseling, support groups, and medical guidance.</span></li>
+      </ul>
+    </div>
+
+    <a href="/assessment" class="btn btn-primary">🔬 Take Risk Assessment Now →</a>
+  </div>
+
+  <script>function setLanguage(lang){fetch('/set_language/'+lang).then(()=>location.reload())}</script>
+</body>
+</html>
