@@ -79,16 +79,16 @@ Open browser at `http://127.0.0.1:5001`
 ![Home Page](screenshots/screenshot1.png)
 
 **Risk Assessment Form**
-![Assessment Form](screenshots/screenshot2.png)
+![Assessment Form](screenshots/screenshot3.png)
 
 **Blood Test Values**
-![Blood Test](screenshots/screenshot3.png)
+![Blood Test](screenshots/screenshot4.png)
 
 **Awareness Page**
-![Awareness](screenshots/screenshot4.png)
+![Awareness](screenshots/screenshot5.png)
 
 **Statistics Dashboard**
-![Statistics](screenshots/screenshot5.png)
+![Statistics](screenshots/screenshot2.png)
 
 ---
 
