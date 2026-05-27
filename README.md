@@ -73,8 +73,26 @@ Open browser at `http://127.0.0.1:5001`
 
 ---
 
+## 📸 Screenshots
+
+**Home Page**
+![Home Page](screenshots/screenshot1.png)
+
+**Risk Assessment Form**
+![Assessment Form](screenshots/screenshot2.png)
+
+**Blood Test Values**
+![Blood Test](screenshots/screenshot3.png)
+
+**Awareness Page**
+![Awareness](screenshots/screenshot4.png)
+
+**Statistics Dashboard**
+![Statistics](screenshots/screenshot5.png)
+
+---
+
 ## 👩‍💻 Developed By
 
 **Pavuluri Jahnavi**  
-B.Tech CSE — KKR & KSR Institute of Technology and Sciences  
 GitHub: [github.com/jahnavipavuluri](https://github.com/jahnavipavuluri)
