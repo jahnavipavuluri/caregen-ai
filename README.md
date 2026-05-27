@@ -76,7 +76,7 @@ Open browser at `http://127.0.0.1:5001`
 ## 📸 Screenshots
 
 **Home Page**
-![Home Page](screenshots/screenshot1.png)
+![Home Page](screenshots/Screenshot1.png)
 
 **Risk Assessment Form**
 ![Assessment Form](screenshots/screenshot3.png)
